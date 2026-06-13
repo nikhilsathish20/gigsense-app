@@ -320,4 +320,4 @@ For technical support or questions about the project:
 
 ---
 
-**Built with ❤️ using React, Node.js, and AI**
+**Built with ❤️ using React and Node.js**
