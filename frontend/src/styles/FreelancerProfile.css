@@ -1,0 +1,504 @@
+/* ==================== FONT IMPORTS ==================== */
+@import url('https://fonts.cdnfonts.com/css/maiandra-gd');
+@import url(https://db.onlinewebfonts.com/c/48c596760aabb6ee49d0cb9a1e134380?family=Maiandra+GD+Demi+Bold);
+@import url(https://db.onlinewebfonts.com/c/63174e17448702db2e386c30d1c30033?family=Maiandra+Italic);
+@import url('https://fonts.cdnfonts.com/css/chunky-wally');
+
+/* ==================== FREELANCER PROFILE CONTAINER ==================== */
+.freelancer-profile-container {
+  min-height: calc(100vh - 80px);
+  background-color: var(--bg-primary);
+  padding: var(--spacing-xl) 0;
+}
+
+/* ==================== BACK NAVIGATION ==================== */
+.back-navigation {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--primary-color);
+}
+
+/* ==================== PROFILE HEADER ==================== */
+.profile-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.profile-basic {
+  display: flex;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-image {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-image img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--border-light);
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-card);
+}
+
+.status-indicator.available {
+  background-color: var(--secondary-color);
+}
+
+.status-indicator.busy {
+  background-color: var(--warning-color);
+}
+
+.status-indicator.offline {
+  background-color: var(--text-muted);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.profile-info h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-md);
+}
+
+.description {
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+  max-width: 600px;
+}
+
+.profile-stats {
+  display: flex;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.stat .label {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat .value {
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--warning-color);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+.rating svg {
+  color: var(--warning-color);
+}
+
+.review-count {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: var(--spacing-xs);
+}
+
+/* ==================== PROFILE ACTIONS ==================== */
+.profile-actions {
+  padding: var(--spacing-xl);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.pricing {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.hourly-rate {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.availability {
+  font-size: var(--font-size-sm);
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.contact-btn.primary {
+  background-color: var(--primary-color);
+  color: var(--text-inverse);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: 100%;
+  max-width: 300px;
+}
+
+.contact-btn.primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.hire-btn {
+  background-color: var(--secondary-color);
+  color: var(--text-inverse);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: 100%;
+  max-width: 300px;
+}
+
+.hire-btn:hover {
+  background-color: #047857;
+  transform: translateY(-1px);
+}
+
+/* ==================== PROFILE CONTENT ==================== */
+.profile-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.profile-content section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-content h3 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* ==================== SKILLS SECTION ==================== */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.skill-tag {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+.skill-tag:hover {
+  background-color: var(--primary-color);
+  color: var(--text-inverse);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+/* ==================== ADDITIONAL INFO ==================== */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.info-item h4 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.info-item p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+/* ==================== PORTFOLIO SECTION ==================== */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.portfolio-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  background-color: var(--bg-secondary);
+}
+
+.portfolio-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.portfolio-info {
+  padding: var(--spacing-md);
+}
+
+.portfolio-info h4 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.portfolio-info .category {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ==================== REVIEWS SECTION ==================== */
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.review-item {
+  padding: var(--spacing-lg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-secondary);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.review-meta {
+  text-align: right;
+}
+
+.reviewer {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.date {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.review-comment {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+  .freelancer-profile-container {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .profile-basic {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-lg);
+  }
+  
+  .profile-image {
+    align-self: center;
+  }
+  
+  .profile-stats {
+    justify-content: center;
+    gap: var(--spacing-lg);
+  }
+  
+  .profile-actions {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .review-meta {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-content section {
+    padding: var(--spacing-lg);
+  }
+  
+  .profile-basic {
+    padding: var(--spacing-lg);
+  }
+  
+  .profile-actions {
+    padding: var(--spacing-lg);
+  }
+  
+  .profile-info h1 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .profile-info h2 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .profile-image img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .status-indicator {
+    width: 16px;
+    height: 16px;
+    bottom: 6px;
+    right: 6px;
+  }
+}
+
+/* ==================== FREELANCER PROFILE FONT STYLES ==================== */
+.freelancer-profile-container *,
+.freelancer-name,
+.freelancer-title,
+.freelancer-description,
+.profile-stats,
+.review-author,
+.review-comment,
+.back-link,
+.portfolio-item h4,
+.portfolio-item p {
+  font-family: 'Maiandra GD', 'Maiandra GD Demi Bold', 'Maiandra Italic', system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+}
+
+/* Apply Maiandra Bold to important freelancer profile elements */
+.profile-info h2,
+.freelancer-title {
+  font-family: 'Maiandra GD Demi Bold', 'Maiandra GD', system-ui, Arial, sans-serif !important;
+  font-weight: bold;
+}
+
+.stat-value,
+.rating {
+  font-family: 'Maiandra GD Demi Bold', 'Maiandra GD', system-ui, Arial, sans-serif !important;
+  font-weight: bold;
+}
+
+.section-title,
+.portfolio-item h4,
+.review-author {
+  font-family: 'Maiandra GD Demi Bold', 'Maiandra GD', system-ui, Arial, sans-serif !important;
+  font-weight: bold;
+}
+
+/* Apply Chunky Wally font specifically to the freelancer name header */
+.profile-info h1 {
+  font-family: 'Chunky Wally', 'Maiandra GD', system-ui, Arial, sans-serif !important;
+  font-weight: bold;
+}

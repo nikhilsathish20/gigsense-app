@@ -1,0 +1,1020 @@
+/* ==================== CUSTOM FONTS ==================== */
+/* Updated: 2025-09-17 - Modern Light & Dark Mode Support */
+@import url('https://fonts.cdnfonts.com/css/maiandra-gd');
+@import url(https://db.onlinewebfonts.com/c/48c596760aabb6ee49d0cb9a1e134380?family=Maiandra+GD+Demi+Bold);
+@import url(https://db.onlinewebfonts.com/c/63174e17448702db2e386c30d1c30033?family=Maiandra+Italic);
+
+/* ==================== BASE VARIABLES ==================== */
+:root {
+  /* Light Mode Colors */
+  --light-bg-primary: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  --light-bg-secondary: linear-gradient(145deg, #fafbfc 0%, #f1f5f9 100%);
+  --light-bg-message: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  --light-text-primary: #1e293b;
+  --light-text-secondary: #64748b;
+  --light-border: #e2e8f0;
+  --light-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  
+  /* Dark Mode Colors */
+  --dark-bg-primary: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  --dark-bg-secondary: linear-gradient(145deg, #334155 0%, #1e293b 100%);
+  --dark-bg-message: linear-gradient(145deg, #374151 0%, #1f2937 100%);
+  --dark-text-primary: #f1f5f9;
+  --dark-text-secondary: #cbd5e1;
+  --dark-border: #374151;
+  --dark-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  
+  /* Accent Colors (same for both modes) */
+  --accent-primary: linear-gradient(135deg, #10a37f, #1a7f64);
+  --accent-hover: linear-gradient(135deg, #0d8f6a, #15705a);
+  --accent-shadow: 0 4px 20px rgba(16, 163, 127, 0.3);
+}
+
+/* ==================== BASE CHATBOT STYLING ==================== */
+/* Modern chatbot with light/dark mode support */
+
+/* ==================== CHATBOT CONTAINER ==================== */
+.chatbot {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  font-family: 'Maiandra GD', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-weight: normal;
+}
+
+/* Desktop chatbot positioning */
+@media (min-width: 1024px) {
+  .chatbot {
+    bottom: 32px;
+    right: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .chatbot {
+    bottom: 40px;
+    right: 40px;
+  }
+}
+
+/* ==================== CHAT TOGGLE BUTTON ==================== */
+.chat-toggle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--accent-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-toggle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--accent-hover);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.chat-toggle:hover::before {
+  opacity: 1;
+}
+
+.chat-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(16, 163, 127, 0.4);
+}
+
+.chat-toggle:active {
+  transform: scale(1.05);
+}
+
+.chat-toggle svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chat-toggle.open svg {
+  transform: rotate(90deg);
+}
+
+.notification-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  border-radius: 50%;
+  border: 3px solid white;
+  animation: pulse 2s infinite;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==================== LIGHT MODE (DEFAULT) ==================== */
+/* Modern light mode styling */
+
+/* Chat Window */
+.chat-window {
+  position: absolute;
+  bottom: 84px;
+  right: 0;
+  width: 400px;
+  height: 600px;
+  background: var(--light-bg-primary);
+  border: 1px solid var(--light-border);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chat Header */
+.chat-header {
+  background: var(--accent-primary);
+  color: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bot-avatar {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.chat-title h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+  letter-spacing: -0.025em;
+  font-family: 'Maiandra GD Demi Bold', Arial, sans-serif;
+}
+
+.status {
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Maiandra GD', Arial, sans-serif;
+}
+
+/* Chat Controls */
+.chat-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn, .minimize-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:hover, .minimize-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+.test-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.test-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* Chat Messages */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--light-bg-secondary);
+  border-top: 1px solid var(--light-border);
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: linear-gradient(145deg, #cbd5e1, #94a3b8);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(145deg, #94a3b8, #64748b);
+}
+
+/* ==================== MODERN MESSAGE STYLES ==================== */
+.message {
+  display: flex;
+  gap: 12px;
+  max-width: 85%;
+  animation: messageSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+  max-width: 80%;
+}
+
+.message.bot {
+  align-self: flex-start;
+  max-width: 90%;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10a37f, #1a7f64);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(16, 163, 127, 0.2);
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.message-text {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Bold text formatting within messages */
+.message-text strong,
+.message-text b {
+  font-family: 'Maiandra GD Demi Bold', Arial, sans-serif !important;
+  font-weight: 900 !important;
+  color: white !important;
+}
+
+/* Specific styling for names and labels like "John Doe:" */
+.message-text strong:after,
+.message-text b:after {
+  content: "";
+}
+
+/* Enhanced bold text with better contrast */
+.message.bot .message-text strong,
+.message.bot .message-text b {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-size: 15px;
+}
+
+.message.bot .message-text {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  font-family: 'Maiandra GD', Arial, sans-serif !important;
+  font-weight: normal !important;
+  font-size: 14px;
+}
+
+.message.user .message-text {
+  background: linear-gradient(135deg, #10a37f, #1a7f64);
+  color: white;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 2px 8px rgba(16, 163, 127, 0.3);
+  font-family: 'Maiandra GD', Arial, sans-serif !important;
+  font-weight: normal;
+}
+
+.message.error .message-text {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border-color: #fca5a5;
+}
+
+/* Message Actions */
+.message-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  gap: 8px;
+}
+
+.message-time {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.message.user .message-time {
+  text-align: right;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  opacity: 0.8;
+}
+
+.action-btn:hover {
+  color: #334155;
+  background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ==================== ENHANCED TEXT FORMATTING ==================== */
+/* Bullet points (•, -, *) */
+.bullet-point {
+  margin: 4px 0;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.bullet-point::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent-primary);
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Special styling for * bullet points */
+.bullet-point:has-text("*")::before {
+  content: "★";
+  color: #f59e0b;
+}
+
+/* Numbered items */
+.numbered-item {
+  margin: 4px 0;
+  padding-left: 8px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Bold text within messages */
+.message-text strong,
+.message-text b {
+  font-family: 'Maiandra GD Demi Bold', Arial, sans-serif !important;
+  font-weight: 900 !important;
+  color: var(--light-text-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-size: 15px;
+}
+
+/* ==================== MODERN TYPING INDICATOR ==================== */
+.typing-indicator {
+  padding: 12px 16px;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  border-bottom-left-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #10a37f, #1a7f64);
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typing {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* ==================== QUICK SUGGESTIONS ==================== */
+.quick-suggestions {
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+}
+
+.quick-suggestions p {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 500;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.suggestion-btn {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.suggestion-btn:hover {
+  background-color: var(--primary-color);
+  color: var(--text-inverse);
+  border-color: var(--primary-color);
+}
+
+/* ==================== MODERN CHAT INPUT ==================== */
+.chat-input {
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  padding: 20px;
+}
+
+.input-container {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 16px;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.input-container:focus-within {
+  border-color: #10a37f;
+  box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.1), 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+.input-container textarea {
+  flex: 1;
+  min-height: 20px;
+  max-height: 100px;
+  resize: none;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #1e293b;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.input-container textarea:focus {
+  outline: none;
+}
+
+.input-container textarea::placeholder {
+  color: #64748b;
+}
+
+.send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10a37f, #1a7f64);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(16, 163, 127, 0.3);
+  font-family: 'Maiandra GD', Arial, sans-serif;
+  font-weight: normal;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(16, 163, 127, 0.4);
+}
+
+.send-btn:active {
+  transform: scale(1.05);
+}
+
+.send-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ==================== MODERN SUGGESTIONS ==================== */
+.quick-suggestions {
+  padding: 16px 20px 20px;
+  background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.quick-suggestions p {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestion-btn {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  line-height: 1.4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  font-family: 'Maiandra GD', Arial, sans-serif !important;
+  font-weight: normal;
+}
+
+.suggestion-btn:hover {
+  background: linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-color: #10a37f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ==================== MODERN RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+  .chatbot {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .chat-window {
+    width: calc(100vw - 40px);
+    max-width: 380px;
+    height: 500px;
+    bottom: 76px;
+  }
+  
+  .chat-toggle {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot {
+    bottom: 16px;
+    right: 16px;
+  }
+  
+  .chat-window {
+    bottom: 72px;
+    width: calc(100vw - 32px);
+    height: 450px;
+    border-radius: 12px;
+  }
+  
+  .chat-messages {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .chat-header {
+    padding: 16px;
+  }
+  
+  .chat-input {
+    padding: 16px;
+  }
+  
+  .chat-toggle {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ==================== ADDITIONAL ENHANCEMENTS ==================== */
+/* Smooth transitions for all interactive elements */
+* {
+  box-sizing: border-box;
+}
+
+/* Dark mode support for future enhancement */
+@media (prefers-color-scheme: dark) {
+  .chat-window {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .chat-messages {
+    background: #111827;
+  }
+  
+  .message.bot .message-text {
+    background: #374151;
+    color: #f9fafb;
+    border-color: #4b5563;
+  }
+  
+  .input-container {
+    background: #374151;
+    border-color: #4b5563;
+  }
+  
+  .input-container textarea {
+    color: #f9fafb;
+  }
+  
+  .input-container textarea::placeholder {
+    color: #9ca3af;
+  }
+}
+
+/* ==================== CUSTOM FONT STYLING ==================== */
+/* Apply regular Maiandra font to all chatbot elements */
+.chatbot * {
+  font-family: 'Maiandra GD', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', Arial, sans-serif !important;
+  font-weight: normal;
+}
+
+/* Apply Maiandra Bold ONLY to important chatbot elements */
+.status {
+  font-family: 'Maiandra GD', Arial, sans-serif !important;
+  font-weight: normal;
+}
+
+.message.bot .message-text {
+  font-family: 'Maiandra GD', Arial, sans-serif !important;
+  font-weight: normal !important;
+  font-size: 14px !important;
+}
+
+.chat-input button {
+  font-family: 'Maiandra GD', Arial, sans-serif !important;
+  font-weight: normal;
+}
+
+/* Apply bold styling ONLY to chatbot title */
+.chat-title h3 {
+  font-family: 'Maiandra GD Demi Bold', Arial, sans-serif !important;
+  font-weight: bold;
+}
+
+/* ==================== DARK MODE (SYSTEM PREFERENCE) ==================== */
+/* Modern dark mode with enhanced contrast and readability */
+@media (prefers-color-scheme: dark) {
+  /* Chat Window Dark Mode */
+  .chat-window {
+    background: var(--dark-bg-primary);
+    border-color: var(--dark-border);
+    box-shadow: var(--dark-shadow);
+  }
+  
+  /* Chat Messages Dark Mode */
+  .chat-messages {
+    background: var(--dark-bg-secondary);
+    border-top-color: var(--dark-border);
+  }
+  
+  /* Message Styling Dark Mode */
+  .message.bot .message-text {
+    background: var(--dark-bg-message);
+    color: var(--dark-text-primary);
+    border-color: var(--dark-border);
+    box-shadow: var(--dark-shadow);
+  }
+  
+  /* Enhanced Bold Text for Dark Mode */
+  .message-text strong,
+  .message-text b {
+    color: white !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Input Container Dark Mode */
+  .input-container {
+    background: var(--dark-bg-message);
+    border-color: var(--dark-border);
+    box-shadow: var(--dark-shadow);
+  }
+  
+  .input-container textarea {
+    color: var(--dark-text-primary);
+  }
+  
+  .input-container textarea::placeholder {
+    color: var(--dark-text-secondary);
+  }
+  
+  /* Chat Input Dark Mode */
+  .chat-input {
+    background: var(--dark-bg-primary);
+    border-top-color: var(--dark-border);
+  }
+  
+  /* Suggestions Dark Mode */
+  .quick-suggestions {
+    background: var(--dark-bg-secondary);
+    border-top-color: var(--dark-border);
+  }
+  
+  .quick-suggestions p {
+    color: var(--dark-text-secondary);
+  }
+  
+  .suggestion-btn {
+    background: var(--dark-bg-message);
+    color: var(--dark-text-primary);
+    border-color: var(--dark-border);
+    box-shadow: var(--dark-shadow);
+  }
+  
+  .suggestion-btn:hover {
+    background: var(--dark-bg-primary);
+    border-color: #10a37f;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Typing Indicator Dark Mode */
+  .typing-indicator {
+    background: var(--dark-bg-message);
+    border-color: var(--dark-border);
+    box-shadow: var(--dark-shadow);
+  }
+  
+  /* Action Buttons Dark Mode */
+  .action-btn {
+    color: var(--dark-text-secondary);
+  }
+  
+  .action-btn:hover {
+    color: var(--dark-text-primary);
+    background: var(--dark-bg-primary);
+  }
+  
+  /* Message Time Dark Mode */
+  .message-time {
+    color: var(--dark-text-secondary);
+  }
+  
+  /* Scrollbar Dark Mode */
+  .chat-messages::-webkit-scrollbar-track {
+    background: rgba(55, 65, 81, 0.3);
+  }
+  
+  .chat-messages::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, #4b5563, #374151);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .chat-messages::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, #6b7280, #4b5563);
+  }
+  
+  /* Bullet Points Dark Mode */
+  .bullet-point::before {
+    color: #10a37f;
+  }
+}
+
+/* ==================== MANUAL DARK MODE (CLASS-BASED) ==================== */
+/* Dark mode controlled by adding .dark-theme class to .chatbot */
+.chatbot.dark-theme .chat-window {
+  background: var(--dark-bg-primary);
+  border-color: var(--dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.chatbot.dark-theme .chat-messages {
+  background: var(--dark-bg-secondary);
+  border-top-color: var(--dark-border);
+}
+
+.chatbot.dark-theme .message.bot .message-text {
+  background: var(--dark-bg-message);
+  color: var(--dark-text-primary);
+  border-color: var(--dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.chatbot.dark-theme .message-text strong,
+.chatbot.dark-theme .message-text b {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.chatbot.dark-theme .input-container {
+  background: var(--dark-bg-message);
+  border-color: var(--dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.chatbot.dark-theme .input-container textarea {
+  color: var(--dark-text-primary);
+}
+
+.chatbot.dark-theme .input-container textarea::placeholder {
+  color: var(--dark-text-secondary);
+}
+
+.chatbot.dark-theme .chat-input {
+  background: var(--dark-bg-primary);
+  border-top-color: var(--dark-border);
+}
+
+.chatbot.dark-theme .quick-suggestions {
+  background: var(--dark-bg-secondary);
+  border-top-color: var(--dark-border);
+}
+
+.chatbot.dark-theme .quick-suggestions p {
+  color: var(--dark-text-secondary);
+}
+
+.chatbot.dark-theme .suggestion-btn {
+  background: var(--dark-bg-message);
+  color: var(--dark-text-primary);
+  border-color: var(--dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.chatbot.dark-theme .suggestion-btn:hover {
+  background: var(--dark-bg-primary);
+  border-color: #10a37f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.chatbot.dark-theme .typing-indicator {
+  background: var(--dark-bg-message);
+  border-color: var(--dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.chatbot.dark-theme .action-btn {
+  color: var(--dark-text-secondary);
+}
+
+.chatbot.dark-theme .action-btn:hover {
+  color: var(--dark-text-primary);
+  background: var(--dark-bg-primary);
+}
+
+.chatbot.dark-theme .message-time {
+  color: var(--dark-text-secondary);
+}
+
+.chatbot.dark-theme .chat-messages::-webkit-scrollbar-track {
+  background: rgba(55, 65, 81, 0.3);
+}
+
+.chatbot.dark-theme .chat-messages::-webkit-scrollbar-thumb {
+  background: linear-gradient(145deg, #4b5563, #374151);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chatbot.dark-theme .chat-messages::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(145deg, #6b7280, #4b5563);
+}
+
+.chatbot.dark-theme .bullet-point::before {
+  color: #10a37f;
+}
